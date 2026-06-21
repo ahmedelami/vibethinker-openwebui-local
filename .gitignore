@@ -1,0 +1,6 @@
+.DS_Store
+.env
+.venv/
+logs/
+run/
+open-webui-data/
