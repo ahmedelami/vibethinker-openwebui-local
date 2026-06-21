@@ -6,6 +6,9 @@ MLX_LM_VERSION="${MLX_LM_VERSION:-0.31.3}"
 OPEN_WEBUI_VERSION="${OPEN_WEBUI_VERSION:-0.9.6}"
 MLX_PORT="${MLX_PORT:-8081}"
 UI_PORT="${UI_PORT:-3000}"
+MAX_TOKENS="${MAX_TOKENS:-8192}"
+TEMPERATURE="${TEMPERATURE:-0.0}"
+TOP_P="${TOP_P:-1.0}"
 VIBETHINKER_HOME="${VIBETHINKER_HOME:-$HOME/.vibethinker-openwebui}"
 RUN_DIR="$VIBETHINKER_HOME/run"
 LOG_DIR="$VIBETHINKER_HOME/logs"
@@ -77,9 +80,9 @@ else
       --model "$MODEL" \
       --host 127.0.0.1 \
       --port "$MLX_PORT" \
-      --max-tokens 4096 \
-      --temp 0.6 \
-      --top-p 0.95 \
+      --max-tokens "$MAX_TOKENS" \
+      --temp "$TEMPERATURE" \
+      --top-p "$TOP_P" \
     > "$LOG_DIR/mlx-server-$MLX_PORT.log" 2>&1 &
   echo "$!" > "$RUN_DIR/mlx-server.pid"
 
@@ -124,6 +127,9 @@ Ready.
 Open WebUI:       http://127.0.0.1:$UI_PORT
 VibeThinker API:  http://127.0.0.1:$MLX_PORT/v1
 Model:            $MODEL
+Max tokens:       $MAX_TOKENS
+Temperature:      $TEMPERATURE
+Top-p:            $TOP_P
 Logs:             $LOG_DIR
 
 EOF
