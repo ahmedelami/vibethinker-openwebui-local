@@ -11,10 +11,10 @@ This starts `mlx-community/VibeThinker-3B-8bit` through `mlx-lm==0.31.3` on `127
 The default reasoning-oriented model settings are:
 
 - `MAX_TOKENS=8192`
-- `TEMPERATURE=0.0`
-- `TOP_P=1.0`
+- `TEMPERATURE=0.1`
+- `TOP_P=0.95`
 
-These defaults were chosen after exact-answer math and code-tracing checks. The earlier `TEMPERATURE=0.6` / `TOP_P=0.95` setup was slower and less reliable on hard reasoning prompts, and a `4096` token cap could still truncate harder natural prompts before the final answer.
+These defaults were chosen after hard reasoning checks, including generated Python solutions for LeetCode-style hard problems. `TEMPERATURE=0.1` / `TOP_P=0.95` scored best in that coding pass, while `MAX_TOKENS=8192` prevents longer reasoning prompts from truncating before the final answer. The previous deterministic `TEMPERATURE=0.0` / `TOP_P=1.0` setup was still strong for exact-answer prompts, but was less reliable on the harder code-generation set.
 
 The first run downloads everything needed:
 
